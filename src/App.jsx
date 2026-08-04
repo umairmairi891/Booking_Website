@@ -76,7 +76,9 @@ function App() {
     navigate('/')
   }
 
-  const total=cart.reduce((val, current)=>val.quantity*val.price_pkr+ current.quantity*current.price_pkr)
+  const total=cart.reduce((val, current)=>{
+    val.quantity*val.price_pkr+ current.quantity*current.price_pkr},0)
+
   
   
   // useEffect(() => {
