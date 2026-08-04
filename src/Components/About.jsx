@@ -5,7 +5,7 @@ function About() {
     <div className='w-full h-screen '>
         <section className='w-full '>
             <div className="relative bg-black mt-10">
-                <div className=""><img className='w-full h-150 object-cover opacity-35' src="/Images/pexels-mayumi-maciel-686681543-18322258.webp" alt="" /></div>
+                <div className=""><img className='w-full h-150 object-cover opacity-35' src="./Images/pexels-mayumi-maciel-686681543-18322258_11zon.webp" alt="" /></div>
                 <div className="absolute top-10 md:top-0 left-15 md:left-[30%]">
                  <h2 className='text-white text-2xl md:text-5xl font-serif mt-4'>Welcome To Smart Tours </h2>
                  <div className="absolute top-20 md:top-50  md:left-30">

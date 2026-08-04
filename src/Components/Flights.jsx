@@ -1,6 +1,10 @@
 import { ArrowRight, PlaneTakeoffIcon } from 'lucide-react'
 import React, { useEffect, useState } from 'react'
+import toast,{Toaster} from 'react-hot-toast'
 import { useNavigate , useOutletContext} from 'react-router-dom'
+
+import 'aos/dist/aos.css';
+import AOS from 'aos'
 function Flights() {
 
   const {addToCart}=useOutletContext()
@@ -11,21 +15,27 @@ function Flights() {
   const [confirm, setConfirm]=useState(false)
   const category = ['All', 'Domestic', 'International']
   const Airlines =[ 'All' ,...flightData.map((c)=>c.airline)]
-  //  ['All', 'PIA', 'Airblue', 'Emirates', 'Qatar Airways', 'Turkish Airlines', 'Fly Jinnah']
   
   
 const navigate=useNavigate()
-
+useEffect(() => {
+          AOS.init({
+              duration: 1200
+          })
+      },[])
   useEffect(() => {
+    const toastID='Flight Toast Id' 
     async function handleFlightapi() {
+      toast.loading('Loading Flights',{id: toastID})
       try {
         const flightAPi = await fetch('/api/flights')
         const result = await flightAPi.json()
         setFlightDate(result)
-
+        toast.dismiss(toastID)
+           
       } catch (error) {
         console.log(error);
-
+      
       }
     }
     handleFlightapi()
@@ -40,19 +50,21 @@ const navigate=useNavigate()
     const matchCaterogy = filter == 'All' || f.type === filter.toLowerCase()
     const matchSearch = f.flight_number.toLowerCase().includes(search.toLowerCase())
     const matchAirline = airline == 'All' || f.airline.toLowerCase() === airline.toLowerCase()
-    
-
-    return matchCaterogy && matchSearch && matchAirline
+    return matchCaterogy && matchSearch && matchAirline 
   })
-  console.log(filteredFlights.map((f)=>f.logo_img));
   
   return (
     <div className='w-full h-auto mt-10 '>
+      <Toaster position='top-right' gutter={10} containerStyle={{
+        top:280,
+        right:800
+      }}
+      toastOptions={{style:{background:'blue', color:'white'}}} />
       <section className='flex '>
         <div className="flex flex-col w-full ">
           <h2 className='text-2xl md:text-3xl text-center font-[Roboto]'>Welcome To Our Flight Booking</h2>
           <div className=" flex flex-col md:flex-row items-center gap-5 md:gap-0 md:justify-around w-full mt-10 mb-5">
-            <select onChange={(e)=>setAirline(e.target.value)} className='px-3 cursor-pointer flex  py-2 md:py-1 bg-blue-800 rounded w-80 md:w-50 focus:border-none outline-none text-white transition' value={airline}  >
+            <select onChange={(e)=>setAirline(e.target.value)} className='px-3 cursor-pointer flex  py-2 md:py-2 bg-blue-800 rounded w-80 md:w-50 focus:border-none outline-none text-white transition' value={airline}  >
               {Airlines.map((air) => (
                 <option  className='hover:bg-indigo-800 bg-indigo-950 hover:cursor-pointer cursor-pointer' value={air}>{air}</option>
               ))}
@@ -72,14 +84,17 @@ const navigate=useNavigate()
         <div className="mb-10 mt-10">
           <div className="">
             {filteredFlights.length === 0 ? (
-              <div className="">Loading Flights</div>
+              <div className="">
+                
+              </div>
+              
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5  px-5">
                 {filteredFlights.map((flights) => (
-                  <div className="shadow-2xl p-5 rounded-2xl">
+                  <div data-aos='fade-up' key={flights.id} className="shadow-2xl p-5 rounded-2xl">
                     <div className="flex justify-between">
                     <h2 className='text-2xl font-[Roboto]'>{flights.airline}</h2>
-                    <img src={flights.logo_img} alt="Logo" />
+                    <img className='w-30 h-20  object-cover rounded' src={flights.logo_img} alt="Logo" />
                     
                     
                     </div>

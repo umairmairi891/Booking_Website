@@ -39,7 +39,7 @@ function Register() {
                     </form>
                 </div>
                 <div className="mt-5 text-center text-xl font-[Roboto]">
-                    <p>Already an Account ? :<Link to='/login' className='text-blue-900'>Login</Link></p>
+                    <p>Already an Account ? :<Link to='/' className='text-blue-900'>Login</Link></p>
                 </div>
             </section>
         </div>

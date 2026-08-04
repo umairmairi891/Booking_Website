@@ -47,43 +47,20 @@ function App() {
   }, [cart])
 
   const addToCart = (item) => {
-
     setCart(prev => {
-
       const existingProduct = prev.find(
-        product => product.id === item.id
-      )
-
+        product => product.id === item.id)
       if (existingProduct) {
-
         return prev.map(product =>
-          product.id === item.id
-            ? {
-              ...product,
-              quantity: product.quantity + 1
-            }
-            : product
-        )
-
-      }
-
-      return [
-        ...prev,
-        {
-          ...item,
-          quantity: 1
-        }
-      ]
-
+          product.id === item.id? {...product, quantity: product.quantity + 1}: product)}
+      return [...prev,{...item,quantity: 1}]
     })
-
     setIsCartOpen(true)
   }
 
   const ondeleteCart=(id)=>{
     setCart(prev=>prev.filter(d=>d.id!==id))
     console.log(cart);
-    
   }
 
   const handleSignUp = (userData) => {
@@ -96,18 +73,19 @@ function App() {
     const updatedUsers = [...users, newUser]
     setUsers(updatedUsers)
     localStorage.setItem('users', JSON.stringify(updatedUsers))
-    navigate('/login')
+    navigate('/')
   }
 
-  useEffect(() => {
-    if (currentuser) {
-      navigate('/');
-    }
-  }, [currentuser, navigate])
+  const total=cart.reduce((val, current)=>val.quantity*val.price_pkr+ current.quantity*current.price_pkr)
+  
+  
+  // useEffect(() => {
+  //   if (currentuser) {
+  //     navigate('/home');
+  //   }
+  // }, [currentuser, navigate])
 
   const hanldeLogin = (credentials) => {
-
-
     const user = users.find((element) => element.email.toLowerCase() === credentials.email.toLowerCase() && element.password.toLowerCase() === credentials.password.toLowerCase())
     if (!user) {
       setError(true)
@@ -123,6 +101,7 @@ function App() {
     setCurrentuser(loginedUser)
     localStorage.setItem('currentuser', JSON.stringify(loginedUser))
     setError(false)
+    navigate('/home')
 
   }
 
@@ -131,6 +110,10 @@ function App() {
     localStorage.removeItem('currentuser');
     navigate('/login');
 
+  }
+
+  const updateQuantity=(id, delta)=>{
+   setCart(prev=> prev.map((item)=>item.id==id ? {...item,quantity: Math.max(1,item.quantity+delta)}:item))    
   }
   
 
@@ -147,6 +130,8 @@ function App() {
           setIsCartOpen={setIsCartOpen}
           cart={cart}
           ondeleteCart={ondeleteCart}
+          total={total}
+          onupdateQuantity={updateQuantity}
         />
 
 

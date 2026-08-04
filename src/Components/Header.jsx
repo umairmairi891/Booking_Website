@@ -7,7 +7,7 @@ const Header = ({ user, onlogout }) => {
   const navigate = useNavigate()
 
   const navLinks = [
-    { Lable: 'Home', link: '/' },
+    { Lable: 'Home', link: '/home' },
     { Lable: 'About', link: '/about' },
     { Lable: 'Packages', link: '/packages' },
     { Lable: 'Flights', link: '/flights' },
@@ -17,11 +17,11 @@ const Header = ({ user, onlogout }) => {
     <div>
       <section className='w-full relative'>
         <nav className=' flex justify-around w-full py-1 md:py-3 items-center mt-1 bg-mist-100' >
-          <div className=""><img className='w-10 md:w-20 h-10 md:h-20 rounded-[50%] object-cover' src="/Images/Gemini_Generated_Image_lrhatxlrhatxlrha.png" alt="" /></div>
+          <div className=""><img className='w-10 md:w-20 h-10 md:h-20 rounded-[50%] object-cover' src="/Images/Gemini_Generated_Image_lrhatxlrhatxlrha (1).png" alt="" /></div>
           <div className="hidden md:flex ">
             <ul className='flex gap-5 bg-white shadow-2xl rounded-2xl w-[110%] px-5 py-2'>
               {navLinks.map((link) => (
-                <div className="">
+                <div className="" key={link.Lable}>
                   <NavLink to={link.link} className={({ isActive }) =>
                     isActive ? 'text-orange-600' : 'text-black'
                   } >
@@ -36,14 +36,15 @@ const Header = ({ user, onlogout }) => {
               user && user.id ? (
                 <button className='cursor-pointer' onClick={() => navigate('/profile')}>Profile</button>
               ) : (
-                <NavLink to='/login'>
+                <NavLink to='/'>
                   <button className='cursor-pointer' >Login</button>
                 </NavLink>
               )
             }
           </div>
            <div className="block md:hidden">
-            <MenuIcon onClick={()=>setIsMobileOpen(!mobileOpen)} className=''/>
+            {mobileOpen ?  <X onClick={()=>setIsMobileOpen(!mobileOpen)}/>:
+            <MenuIcon onClick={()=>setIsMobileOpen(!mobileOpen)} className=''/>}
            </div>
           
         </nav>
@@ -53,7 +54,7 @@ const Header = ({ user, onlogout }) => {
               <div className="flex flex-col  ">
             <ul className='flex  flex-col gap-5  shadow-2xl px-5  w-[110%]  py-2'>
               {navLinks.map((link) => (
-                <div className="">
+                <div className="" key={link.Lable}>
                   <NavLink onClick={()=>setIsMobileOpen(!mobileOpen)} to={link.link} className={({ isActive }) =>
                     isActive ? 'text-orange-600' : 'text-black'
                   } >
@@ -68,7 +69,7 @@ const Header = ({ user, onlogout }) => {
               user && user.id ? (
                 <button className='cursor-pointer' onClick={() => navigate('/profile')}>Profile</button>
               ) : (
-                <NavLink to='/login'>
+                <NavLink to='/'>
                   <button className='cursor-pointer' >Login</button>
                 </NavLink>
               )

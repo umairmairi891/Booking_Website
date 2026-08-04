@@ -13,15 +13,15 @@ function Footer() {
                             }>
                                 <li className='text-xl'>About</li>
                             </NavLink>
-                            <Link>
+                            <NavLink to='/contact' className={({isActive})=>isActive? 'text-orange-500 text-2xl font-semibold':'text-white'}>
                                 <li className='text-xl mt-3'>Contact</li>
-                            </Link>
-                            <Link>
+                            </NavLink>
+                            <NavLink to='/list' className={({isActive})=>isActive? 'text-orange-500 text-2xl font-semibold':'text-white'}>
                                 <li className='text-xl mt-3'>List</li>
-                            </Link>
-                            <Link>
+                            </NavLink>
+                            <NavLink to='/rating' className={({isActive})=>isActive?'text-orange-500 text-2xl font-semibold':'text-white'}>
                                 <li className='text-xl mt-3'>Rating</li>
-                            </Link>
+                            </NavLink>
                         </ul>
                     </div>
                 </div>
@@ -33,12 +33,12 @@ function Footer() {
                         <NavLink to='/flights' className={({isActive})=>isActive? 'text-orange-500 text-2xl font-semibold': 'text-white'}>
                             <li className='text-xl mt-3'>Booking</li>
                         </NavLink>
-                        <Link>
+                        <NavLink to='/packages' className={({isActive})=> isActive ? 'text-orange-500 text-2xl font-semibold':'text-white'}>
                             <li className='text-xl mt-3'>Packages</li>
-                        </Link>
-                        <Link>
+                        </NavLink>
+                        <NavLink to='/destination' className={({isActive})=>isActive? 'text-orange-500 text-2xl font-semibold':'text-white'}>
                             <li className='text-xl mt-3'>Destinations</li>
-                        </Link>
+                        </NavLink>
                     </ul>
                 </div>
                 <div className="mt-6 md:mt-0">
@@ -46,15 +46,15 @@ function Footer() {
                         <h2 className='text-3xl font-[Roboto]'>Blogs</h2>
                     </div>
                     <ul className='space-y-2 font-[Itel] text-xl mt-4'>
-                        <Link>
+                        <NavLink to='/blog' className={({isActive})=>isActive ? 'text-orange-500 text-2xl font-semibold':'text-white'}>
                             <li className='text-xl mt-3'>Blog</li>
-                        </Link>
-                        <Link>
+                        </NavLink>
+                        <NavLink to='/team' className={({isActive})=>isActive? 'text-orange-500 text-2xl font-semibold':'text-white' }>
                             <li className='text-xl mt-3'>Our Team</li>
-                        </Link>
-                        <Link>
+                        </NavLink>
+                        <NavLink to='/passion' className={({isActive})=>isActive?'text-orange-500 text-2xl font-semibold':'text-white'}>
                             <li className='text-xl mt-3'>Our Passion</li>
-                        </Link>
+                        </NavLink>
                     </ul>
                 </div>
                 <div className="mt-6 md:mt-0">

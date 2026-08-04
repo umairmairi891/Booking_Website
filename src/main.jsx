@@ -11,6 +11,13 @@ import Packages from './Components/Packages.jsx'
 import Flights from './Components/Flights.jsx'
 import Profile from './Components/Profile.jsx'
 import Cart from './Components/Cart.jsx'
+import Blog from './Components/Blog.jsx'
+import Team from './Components/Team.jsx'
+import Passion from './Components/Passion.jsx'
+import Destinations from './Components/Destinations.jsx'
+import Contact from './Components/Contact.jsx'
+import Lists from './Components/Lists.jsx'
+import Rating from './Components/Rating.jsx'
 
 
 const router=createBrowserRouter([
@@ -19,11 +26,11 @@ const router=createBrowserRouter([
     element:<App/>,
     children:[
       {
-        path:'/',
+        path:'/home',
         element:<Home/>
       },
       {
-        path:'/login',
+        path:'/',
         element:<Login />
       },
       {
@@ -47,9 +54,34 @@ const router=createBrowserRouter([
         element:<Flights/>
       },
       {
-        path:'/cart',
-        element:<Cart/>
+        path:'/blog',
+        element:<Blog/>
       },
+      {
+        path:'/team',
+        element:<Team/>
+      },
+      {
+        path:'/passion',
+        element:<Passion/>
+      },
+      {
+        path:'/destination',
+        element:<Destinations/>
+      },
+      {
+        path:'/contact',
+        element:<Contact/>
+      },
+      {
+        path:'/list',
+        element:<Lists/>
+      },
+      {
+        path:'/rating',
+        element:<Rating/>
+      },
+      
     ]
   }
 ])
