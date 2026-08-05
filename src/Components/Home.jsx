@@ -7,14 +7,14 @@ import AOS from 'aos'
 function Home() {
 
     const InternationalDestions = [
-        { Name: 'London', img: '../Images/pexels-gianluca-pugliese-556984722-16771428_11zon.webp' },
-        { Name: 'NewYork', img: './Images/pexels-dimitri-baret-3505176-18318725_11zon.webp' },
-        { Name: 'Paris', img: './Images/pexels-rajkumar-bhandari-392990022-14763491_11zon.webp' }
+        { Name: 'London', img: 'pexels-gianluca-pugliese-556984722-16771428_11zon.webp' },
+        { Name: 'NewYork', img: 'pexels-dimitri-baret-3505176-18318725_11zon.webp' },
+        { Name: 'Paris', img: 'pexels-rajkumar-bhandari-392990022-14763491_11zon.webp' }
     ]
     const domesticDestions = [
-        { Name: 'Skardu', img: './Images/pexels-osama-bin-younis-2155482845-33784883_11zon.webp' },
-        { Name: 'Naran', img: './Images/pexels-afaq-siddiqui-2737235-26221691_11zon.webp' },
-        { Name: 'Muree', img: './Images/pexels-salman-rafique-2545763-11586315_11zon.webp' }
+        { Name: 'Skardu', img: 'pexels-osama-bin-younis-2155482845-33784883_11zon.webp' },
+        { Name: 'Naran', img: 'pexels-afaq-siddiqui-2737235-26221691_11zon.webp' },
+        { Name: 'Muree', img: 'pexels-salman-rafique-2545763-11586315_11zon.webp' }
     ]
     useEffect(() => {
         AOS.init({
@@ -25,7 +25,7 @@ function Home() {
         <div className=''>
             <section className="relative  h-100 flex items-center mt-3  overflow-hidden">
                 <div className="absolute inset-0 z-0   mx-3 md:mx-0 bg-black ">
-                    <img className='w-full h-full  object-cover opacity-35 ' src='./Images/pexels-mayumi-maciel-686681543-18322258_11zon.webp' alt="" loading="eager"
+                    <img className='w-full h-full  object-cover opacity-35 ' src='pexels-mayumi-maciel-686681543-18322258_11zon.webp' alt="" loading="eager"
                         fetchPriority="high" />
                 </div>
 
