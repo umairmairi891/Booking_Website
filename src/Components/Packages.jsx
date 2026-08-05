@@ -6,7 +6,7 @@ import toast, { Toaster } from 'react-hot-toast'
 import 'aos/dist/aos.css';
 import AOS from 'aos'
 function Packages({setIsCartOpen, cart, ondeleteCart}) {
-  const {addToCart}=useOutletContext()
+  const {addToCart, currentuser}=useOutletContext()
 
   const [data, setData] = useState([])
   const [details, setDetails] = useState(false)
@@ -57,7 +57,19 @@ const category = ['All', 'Domestic', 'International']
     const search = p.title.toLowerCase().includes(input.toLowerCase())
     return matCat && search
   })
-
+if (!currentuser) {
+  return (
+    <div className="w-full h-screen text-center mt-20 flex justify-center items-center flex-col ">
+      <h1 className="text-3xl font-bold">
+        Login Required
+      </h1>
+      <p className='mt-5'>
+        Please login to book Packages.
+      </p>
+      <button onClick={()=>navigate('/')} className='mt-3 text-xl font-[Lato] cursor-pointer px-3 py-1 rounded-2xl bg-blue-600 w-50'>Login</button>
+    </div>
+  );
+}
   return (
     <div className='w-full h-auto'>
             <Toaster position='top-right' gutter={10} containerStyle={{

@@ -17,7 +17,7 @@ const Header = ({ user, onlogout }) => {
     <div>
       <section className='w-full relative'>
         <nav className=' flex justify-around w-full py-1 md:py-3 items-center mt-1 bg-mist-100' >
-          <div className=""><img className='w-10 md:w-20 h-10 md:h-20 rounded-[50%] object-cover' src="/Images/Gemini_Generated_Image_lrhatxlrhatxlrha (1).png" alt="" /></div>
+          <div className=""><img className='w-10 md:w-20 h-10 md:h-20 rounded-[50%] object-cover' src="Gemini_Generated_Image_lrhatxlrhatxlrha (1).png" alt="" /></div>
           <div className="hidden md:flex ">
             <ul className='flex gap-5 bg-white shadow-2xl rounded-2xl w-[110%] px-5 py-2'>
               {navLinks.map((link) => (

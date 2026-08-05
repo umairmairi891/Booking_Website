@@ -7,7 +7,7 @@ import 'aos/dist/aos.css';
 import AOS from 'aos'
 function Flights() {
 
-  const {addToCart}=useOutletContext()
+  const {addToCart, currentuser}=useOutletContext()
   const [flightData, setFlightDate] = useState([])
   const [filter, setFilter] = useState('All')
   const [search, setSearch] = useState('')
@@ -52,6 +52,21 @@ useEffect(() => {
     const matchAirline = airline == 'All' || f.airline.toLowerCase() === airline.toLowerCase()
     return matchCaterogy && matchSearch && matchAirline 
   })
+
+
+if (!currentuser) {
+  return (
+    <div className="w-full h-screen text-center mt-20 flex justify-center items-center flex-col ">
+      <h1 className="text-3xl font-bold">
+        Login Required
+      </h1>
+      <p className='mt-5'>
+        Please login to book flights.
+      </p>
+      <button onClick={()=>navigate('/')} className='mt-3 text-xl font-[Lato] cursor-pointer px-3 py-1 rounded-2xl bg-blue-600 w-50'>Login</button>
+    </div>
+  );
+}
   
   return (
     <div className='w-full h-auto mt-10 '>
