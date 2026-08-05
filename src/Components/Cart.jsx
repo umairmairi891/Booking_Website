@@ -2,7 +2,9 @@ import React from "react";
 import { useOutletContext } from "react-router-dom";
 import { X, ShoppingCart, Trash2, Plus, Minus, Plane } from "lucide-react";
 
-function Cart({ isCartOpen, setIsCartOpen, cart, ondeleteCart ,onupdateQuantity ,total}) {
+function Cart({ isCartOpen, setIsCartOpen, cart, ondeleteCart ,onupdateQuantity}) {
+  
+  const total=cart.reduce((val, current)=>val+ current.quantity*current.price_pkr,0)
   if (!isCartOpen) {
     return null;  }
   return (

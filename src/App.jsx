@@ -76,16 +76,9 @@ function App() {
     navigate('/')
   }
 
-  const total=cart.reduce((val, current)=>{
-    val.quantity*val.price_pkr+ current.quantity*current.price_pkr},0)
 
   
   
-  // useEffect(() => {
-  //   if (currentuser) {
-  //     navigate('/home');
-  //   }
-  // }, [currentuser, navigate])
 
   const hanldeLogin = (credentials) => {
     const user = users.find((element) => element.email.toLowerCase() === credentials.email.toLowerCase() && element.password.toLowerCase() === credentials.password.toLowerCase())
@@ -132,7 +125,7 @@ function App() {
           setIsCartOpen={setIsCartOpen}
           cart={cart}
           ondeleteCart={ondeleteCart}
-          total={total}
+          
           onupdateQuantity={updateQuantity}
         />
 

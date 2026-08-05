@@ -7,7 +7,7 @@ import AOS from 'aos'
 function Home() {
 
     const InternationalDestions = [
-        { Name: 'London', img: './Images/pexels-gianluca-pugliese-556984722-16771428_11zon.webp' },
+        { Name: 'London', img: '../Images/pexels-gianluca-pugliese-556984722-16771428_11zon.webp' },
         { Name: 'NewYork', img: './Images/pexels-dimitri-baret-3505176-18318725_11zon.webp' },
         { Name: 'Paris', img: './Images/pexels-rajkumar-bhandari-392990022-14763491_11zon.webp' }
     ]
