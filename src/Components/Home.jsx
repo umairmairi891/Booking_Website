@@ -46,7 +46,7 @@ function Home() {
                     <h1 className='text-center font-bold py-4 text-4xl font-[Roboto]'>Our International Destinations</h1>
                     <div  className="grid grid-cols-1 md:grid-cols-3 gap-10 ">
                         {InternationalDestions.map((intl) => (
-                            <div data-aos='fade-up' key={intl.Name}  className="shadow-2xl p-4 rounded cursor-pointer hover:scale-110 duration-200">
+                            <div data-aos='fade-up' key={intl.Name}  className="shadow-lg  p-4 rounded cursor-pointer hover:shadow-2xl hover:-translate-y-2 duration-300">
                                 <img loading='lazy' className='w-80 h-60 rounded object-cover ' src={intl.img} alt="" />
                                 <h2 className=' mt-3 text-center text-xl font-[Itel]'>{intl.Name}</h2>
                             </div>
@@ -59,7 +59,7 @@ function Home() {
                     <h1 className='text-center font-bold text-4xl font-[Roboto] py-2'>Our Domestice Destinations</h1>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mt-5">
                         {domesticDestions.map((domsetic) => (
-                            <div data-aos='fade-up' key={domsetic.Name} className="shadow-2xl cursor-pointer p-5 rounded hover:scale-110 hover:transition-scale hover:duration-200  ">
+                            <div data-aos='fade-up' key={domsetic.Name} className="shadow-lg cursor-pointer p-5 rounded hover:shadow-2xl     hover:-translate-y-2 duration-300">
                                 <img loading='lazy' className='w-80 h-60 rounded object-cover' src={domsetic.img} alt="" />
                                 <h2 className='mt-2  text-center text-xl font-[Itel]'>{domsetic.Name}</h2>
                             </div>
