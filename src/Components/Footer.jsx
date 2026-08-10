@@ -60,7 +60,7 @@ function Footer() {
                 <div className="mt-6 md:mt-0">
                     <h2 className='font-bold font-[Roboto] text-2xl'>Connect with Us</h2>
                     <div className="mt-5 bg-white text-black px-2 py-2 rounded-xl shadow-2xl">
-                        <input className='text-black px-5 py-2 ' type="email" placeholder='Email@gmail.com' />
+                        <input className='text-black px-5 py-2 outline-none ' type="email" placeholder='Email@gmail.com' />
                         <button className='cursor-pointer bg-yellow-400 hover:bg-blue-800 hover:text-white transition hover:rounded px-2 py-2 rounded-xl'>Submit</button>
                     </div>
                 </div>

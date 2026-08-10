@@ -2,6 +2,7 @@ import { ArrowRight, PlaneTakeoffIcon } from 'lucide-react'
 import React, { useEffect, useState } from 'react'
 import toast,{Toaster} from 'react-hot-toast'
 import { useNavigate , useOutletContext} from 'react-router-dom'
+import { ClipLoader } from "react-spinners"; 
 
 import 'aos/dist/aos.css';
 import AOS from 'aos'
@@ -24,14 +25,11 @@ useEffect(() => {
           })
       },[])
   useEffect(() => {
-    const toastID='Flight Toast Id' 
     async function handleFlightapi() {
-      toast.loading('Loading Flights',{id: toastID})
       try {
         const flightAPi = await fetch('/api/flights')
         const result = await flightAPi.json()
         setFlightDate(result)
-        toast.dismiss(toastID)
            
       } catch (error) {
         console.log(error);
@@ -70,11 +68,6 @@ if (!currentuser) {
   
   return (
     <div className='w-full h-auto mt-10 '>
-      <Toaster position='top-right' gutter={10} containerStyle={{
-        top:280,
-        right:800
-      }}
-      toastOptions={{style:{background:'blue', color:'white'}}} />
       <section className='flex '>
         <div className="flex flex-col w-full ">
           <h2 className='text-2xl md:text-3xl text-center font-[Roboto]'>Welcome To Our Flight Booking</h2>
@@ -99,8 +92,8 @@ if (!currentuser) {
         <div className="mb-10 mt-10">
           <div className="">
             {filteredFlights.length === 0 ? (
-              <div className="">
-                
+              <div className="flex justify-center">
+                <ClipLoader       color='blue'      speedMultiplier={1} />
               </div>
               
             ) : (
