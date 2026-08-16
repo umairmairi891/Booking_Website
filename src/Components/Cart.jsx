@@ -30,11 +30,11 @@ function Cart({ isCartOpen, setIsCartOpen, cart, ondeleteCart ,onupdateQuantity}
 
         <div className="flex items-center justify-between border-b pb-4">
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 justify-center">
 
             <ShoppingCart />
 
-            <h1 className="text-xl font-bold">
+            <h1 className="text-xl font-bold text-center">
               Welcome To Our Bookings
             </h1>
 
@@ -43,7 +43,7 @@ function Cart({ isCartOpen, setIsCartOpen, cart, ondeleteCart ,onupdateQuantity}
 
           <button
             onClick={() => setIsCartOpen(false)}
-            className="p-2 rounded-full hover:bg-gray-100"
+            className="p-2 cursor-pointer rounded-full hover:bg-gray-100"
           >
 
             <X />
