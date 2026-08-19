@@ -1,14 +1,14 @@
-import React from "react";
-import {
-  Users,
-  Award,
-  Globe,
-  PhoneCall,
-  Mail,
-  Plane,
-} from "lucide-react";
+import React,{useEffect} from "react";
+import { Users,Award,Globe, PhoneCall,Mail,Plane} from "lucide-react";
 
+import 'aos/dist/aos.css';
+import AOS from 'aos'
 function Team() {
+  useEffect(() => {
+            AOS.init({
+                duration: 1200
+            })
+        },[])
   const teamMembers = [
     {
       id: 1,
@@ -70,7 +70,6 @@ function Team() {
   return (
     <div className="bg-gray-50">
 
-      {/* Hero */}
 
       <section className="relative h-[500px]">
         <img
@@ -93,19 +92,18 @@ function Team() {
         </div>
       </section>
 
-      {/* About Team */}
 
       <section className="max-w-7xl mx-auto py-24 px-6">
 
         <div className="grid md:grid-cols-2 gap-12 items-center">
 
-          <img
+          <img data-aos='fade-right'
             src="/Images/team-office.jpg"
             alt=""
             className="rounded-3xl shadow-2xl h-[500px] object-cover w-full"
           />
 
-          <div>
+          <div data-aos='fade-left'>
 
             <h2 className="text-4xl font-bold mb-8">
               We Love Helping People Travel
@@ -129,14 +127,13 @@ function Team() {
 
       </section>
 
-      {/* Stats */}
 
       <section className="bg-blue-900 py-20">
 
         <div className="max-w-7xl mx-auto grid md:grid-cols-4 gap-8 px-6">
 
           {stats.map((item) => (
-            <div
+            <div data-aos='fade-up'
               key={item.label}
               className="text-center bg-white/10 rounded-3xl p-8 text-white"
             >
@@ -159,7 +156,6 @@ function Team() {
 
       </section>
 
-      {/* Team Members */}
 
       <section className="max-w-7xl mx-auto py-24 px-6">
 
@@ -171,7 +167,7 @@ function Team() {
 
           {teamMembers.map((member) => (
 
-            <div
+            <div data-aos='fade-up'
               key={member.id}
               className="bg-white rounded-3xl shadow-lg overflow-hidden hover:-translate-y-2 hover:shadow-2xl duration-300"
             >
@@ -218,23 +214,22 @@ function Team() {
 
       </section>
 
-      {/* CTA */}
 
       <section className="bg-gradient-to-r from-blue-700 to-indigo-700 py-24">
 
         <div className="max-w-4xl mx-auto text-center px-6">
 
-          <h2 className="text-5xl font-bold text-white">
+          <h2 data-aos='fade-right' className="text-5xl font-bold text-white">
             Let Our Team Plan Your Next Adventure
           </h2>
 
-          <p className="text-blue-100 text-lg mt-6">
+          <p data-aos='fade-left' className="text-blue-100 text-lg mt-6">
             Whether you're planning a family vacation, business trip,
             honeymoon, or solo adventure, we're here to make your travel
             experience smooth from start to finish.
           </p>
 
-          <button className="mt-10 bg-white text-blue-700 font-bold px-10 py-4 rounded-full hover:bg-gray-100 duration-300">
+          <button data-aos='fade-up' className="mt-10 bg-white text-blue-700 font-bold px-10 py-4 rounded-full hover:bg-gray-100 duration-300">
             Contact Our Team
           </button>
 
